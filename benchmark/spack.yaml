@@ -1,0 +1,62 @@
+# This is a Spack Environment file.
+#
+# It describes a set of packages to be installed, along with
+# configuration settings.
+spack:
+  # add package specs to the `specs` list
+  specs:
+  # - libpressio-tools+sperr+tthresh ^libpressio+python+sz3+zfp+mgard
+    - libpressio-tools+sperr+tthresh ^libpressio+python+sz3+zfp+mgard ^sz3@git.fz
+    - hdf5~mpi
+  # - ovito
+  view: true
+  concretizer:
+    unify: true
+  develop:
+    libpressio:
+      spec: libpressio@git.master
+    libpressio-tthresh:
+      spec: libpressio-tthresh
+    libpressio-sperr:
+      spec: libpressio-sperr
+  packages:
+    # sz3:
+    #   version: [git.fz]
+    gcc:
+      externals:
+      - spec: gcc@11.5.0 languages:='c,c++,fortran'
+        prefix: /usr
+        extra_attributes:
+          compilers:
+            c: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            fortran: /usr/bin/gfortran
+
+
+# spack:
+#   specs:
+#     - libpressio-tools+sperr+tthresh ^libpressio+python+zfp+mgard+sz3
+#     - hdf5~mpi
+#   view: true
+#   concretizer:
+#     unify: true
+#   develop:
+#     libpressio:
+#       spec: libpressio@git.master=0.99.4
+#       # path: /home/ziweiq2/LibPressio/benchmark/libpressio
+#     # libpressio-tthresh:
+#     #   spec: libpressio-tthresh@=0.0.8
+#     #   path: /home/ziweiq2/LibPressio/benchmark/libpressio-tthresh
+#     # libpressio-sperr:
+#     #   spec: libpressio-sperr@=0.0.5
+#     #   path: /home/ziweiq2/LibPressio/benchmark/libpressio-sperr
+#   packages:
+#     gcc:
+#       externals:
+#       - spec: gcc@11.5.0 languages:='c,c++,fortran'
+#         prefix: /usr
+#         extra_attributes:
+#           compilers:
+#             c: /usr/bin/gcc
+#             cxx: /usr/bin/g++
+#             fortran: /usr/bin/gfortran
