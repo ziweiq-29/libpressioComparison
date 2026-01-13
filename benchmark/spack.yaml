@@ -6,8 +6,8 @@ spack:
   # add package specs to the `specs` list
   specs:
   # - libpressio-tools+sperr+tthresh ^libpressio+python+sz3+zfp+mgard
-  - libpressio-tools+sperr+tthresh ^libpressio+python +sz3+zfp+mgard
-  - hdf5~mpi
+    - libpressio-tools+sperr+tthresh ^libpressio+python+sz3+zfp+mgard ^sz3@git.fz
+    - hdf5~mpi
   # - ovito
   view: true
   concretizer:
@@ -20,8 +20,8 @@ spack:
     libpressio-sperr:
       spec: libpressio-sperr
   packages:
-    sz3:
-      version: [git.fz]
+    # sz3:
+    #   version: [git.fz]
     gcc:
       externals:
       - spec: gcc@11.5.0 languages:='c,c++,fortran'
